@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board Session Caxias Shopping | Loja Oficial</title>
+    
+    <!-- Tailwind CSS para design responsivo e moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter para o corpo e Oswald para títulos de impacto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para ícones de interface -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-blue': '#1e3a8a', // Azul oficial da Board Session
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Ajustes finos de interface e comportamento */
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Personalização da barra de scroll */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #ffffff; }
+        ::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1e3a8a; }
+
+        /* Transições de hover para os cards de produtos */
+        .product-card { transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.1); }
+        
+        /* Sidebars e Modais */
+        #cart-sidebar, #modal-overlay { transition: all 0.4s ease-in-out; }
+        .cart-open { transform: translateX(0) !important; }
+        
+        /* Estado activo para botões de tamanho */
+        .size-btn.active {
+            background-color: #1e3a8a !important;
+            color: white !important;
+            border-color: #1e3a8a !important;
+        }
+
+        .star-rating i { cursor: pointer; transition: color 0.2s, transform 0.2s; }
+        .star-rating i:hover { transform: scale(1.2); }
+        .star-rating i.active { color: #f59e0b; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up { animation: slideUp 0.5s ease-out forwards; }
+    </style>
+</head>
+<body class="font-sans antialiased text-black">
+
+    <!-- Faixa de Promoção Superior -->
+    <div class="bg-brand-blue text-white text-center py-2 text-[10px] sm:text-xs font-bold tracking-widest uppercase px-4">
+        Board Session: A mais completa do Caxias Shopping
+    </div>
+
+    <!-- Cabeçalho (Header) -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-zinc-100">
+        <div class="container mx-auto px-4 h-20 flex items-center justify-between">
+            <!-- Menu Mobile -->
+            <button class="md:hidden text-black text-2xl p-2">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+
+            <!-- Logótipo -->
+            <a href="#" class="block">
+                <img src="https://i.ibb.co/JRDLzbmC/logo.png" alt="Board Session" class="h-8 md:h-10 w-auto object-contain scale-[1.8] md:scale-[2.2] origin-left brightness-0">
+            </a>
+
+            <!-- Navegação Desktop -->
+            <nav class="hidden md:flex space-x-10 font-heading uppercase font-bold text-xs tracking-[0.2em]">
+                <a href="#shop" class="text-brand-blue hover:text-black transition">Novidades</a>
+                <a href="#shop" class="hover:text-brand-blue transition">Camisetas</a>
+                <a href="#shop" class="hover:text-brand-blue transition">Moletons</a>
+                <a href="#shop" class="hover:text-brand-blue transition">Acessórios</a>
+            </nav>
+
+            <!-- Acções do Utilizador -->
+            <div class="flex items-center space-x-6">
+                <button id="btn-cart" class="hover:text-brand-blue transition relative text-black p-2" onclick="openCart()">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 bg-brand-blue text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner de Herói (Hero Section) -->
+    <section class="relative w-full h-[70vh] md:h-[90vh] bg-zinc-100 flex items-center justify-center overflow-hidden">
+        <img src="https://i.ibb.co/wZbwkVJR/imagem-2026-04-09-101943090.png" alt="Banner Principal" class="absolute inset-0 w-full h-full object-cover object-center">
+        <!-- Overlay para legibilidade -->
+        <div class="absolute inset-0 bg-black/40"></div>
+        
+        <div class="relative z-10 text-center px-6">
+            <h1 class="text-6xl md:text-9xl font-heading font-bold tracking-tighter mb-4 uppercase text-white drop-shadow-2xl">BOARD SESSION</h1>
+            <p class="text-sm md:text-2xl text-white mb-10 uppercase font-medium tracking-[0.4em] drop-shadow-lg">A mais completa do Caxias Shopping</p>
+            <a href="#shop" class="bg-white text-black font-heading font-bold uppercase tracking-[0.2em] py-5 px-16 hover:bg-brand-blue hover:text-white transition-all transform hover:scale-105 inline-block shadow-2xl">Explorar Coleção</a>
+        </div>
+    </section>
+
+    <!-- Secção de Loja (Produtos) -->
+    <section id="shop" class="container mx-auto px-4 py-24 bg-white text-black">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-zinc-100 pb-8 gap-4">
+            <div>
+                <span class="text-brand-blue text-[10px] font-bold uppercase tracking-[0.3em] mb-2 block text-brand-blue">Lançamentos oficiais</span>
+                <h2 class="text-4xl md:text-5xl font-heading font-bold uppercase tracking-tighter italic text-black">NOVO DROP <span class="text-brand-blue">#01</span></h2>
+            </div>
+            <p class="text-zinc-400 text-xs uppercase tracking-widest font-bold italic">Avalie e escolha os seus favoritos</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10" id="products-grid">
+            <!-- Os produtos serão injectados dinamicamente via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Secção Lookbook: THUGNINE -->
+    <section class="container mx-auto px-4 py-24 border-t border-zinc-50 bg-white text-black">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-6xl font-heading font-bold uppercase tracking-tighter italic text-black">THUGNINE</h2>
+            <p class="text-zinc-400 text-xs uppercase tracking-[0.4em] mt-3 font-bold">Essência Urbana Original</p>
+        </div>
+        <div class="relative w-full h-[55vh] md:h-[85vh] bg-zinc-200 rounded-sm overflow-hidden group shadow-2xl border border-zinc-100">
+            <img src="https://i.ibb.co/R447f1nP/imagem-2026-04-09-122600090.png" alt="Thugnine Lookbook" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[4000ms]">
+            <div class="absolute inset-0 bg-gradient-to-t from-white/90 via-transparent to-transparent"></div>
+            <div class="absolute bottom-12 left-6 md:left-12 right-6 md:right-12 flex flex-col md:flex-row justify-between items-end gap-8 text-black">
+                <div class="max-w-2xl">
+                    <span class="text-brand-blue text-xs font-bold uppercase tracking-[0.4em] mb-4 block">Board Session Especial</span>
+                    <h3 class="text-4xl md:text-7xl font-heading font-bold uppercase italic leading-none">DROP 1</h3>
+                    <p class="text-zinc-800 text-sm md:text-base uppercase tracking-widest mt-6 font-semibold leading-relaxed">Streetwear carioca elevado ao próximo nível. Atitude em cada detalhe.</p>
+                </div>
+                <button class="bg-black text-white font-heading font-bold py-5 px-14 uppercase tracking-[0.2em] hover:bg-brand-blue transition-all shadow-xl" onclick="document.getElementById('shop').scrollIntoView()">Descobrir Looks</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Detalhes do Produto -->
+    <div id="modal-overlay" class="fixed inset-0 bg-white/95 z-[60] hidden opacity-0 backdrop-blur-xl overflow-y-auto">
+        <div class="min-h-screen w-full flex items-center justify-center p-4 md:p-12">
+            <div class="relative bg-white w-full max-w-7xl rounded-sm border border-zinc-100 shadow-2xl flex flex-col md:flex-row overflow-hidden animate-slide-up text-black">
+                <button id="close-modal" class="absolute top-6 right-6 text-black text-4xl z-[70] hover:text-brand-blue transition-colors" onclick="closeModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="w-full md:w-[60%] bg-zinc-50 relative aspect-square md:aspect-auto">
+                    <div id="modal-img-container" class="h-full w-full flex items-center justify-center overflow-hidden"></div>
+                </div>
+                <div class="w-full md:w-[40%] p-10 md:p-20 flex flex-col justify-center bg-white" id="modal-info"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carrinho de Compras -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/30 z-50 hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm" onclick="closeCart()"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-[500px] bg-white z-50 transform translate-x-full border-l border-zinc-100 flex flex-col shadow-2xl text-black">
+        <div class="p-10 border-b border-zinc-100 flex justify-between items-center bg-zinc-50/50">
+            <h2 class="text-3xl font-heading font-bold uppercase italic">O Teu <span class="text-brand-blue">Carrinho</span></h2>
+            <button id="close-cart" class="text-4xl hover:text-brand-blue transition" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-10 space-y-10" id="cart-items-list"></div>
+        <div class="p-10 border-t border-zinc-100 bg-zinc-50/50 space-y-8">
+            <div id="cart-summary" class="hidden">
+                <div class="flex justify-between font-bold text-2xl uppercase italic">
+                    <span>Total Estimado</span>
+                    <span id="cart-total" class="text-brand-blue">R$ 0,00</span>
+                </div>
+            </div>
+            <button id="checkout-whatsapp" class="w-full bg-[#25D366] text-white font-heading font-bold py-6 uppercase flex items-center justify-center gap-4 hover:bg-[#128C7E] transition-all shadow-xl text-lg tracking-widest" onclick="checkout()">
+                <i class="fa-brands fa-whatsapp text-3xl"></i> Finalizar Encomenda
+            </button>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="bg-zinc-50 border-t border-zinc-100 py-20 text-center text-black">
+        <div class="container mx-auto px-4">
+            <img src="https://i.ibb.co/JRDLzbmC/logo.png" alt="Board Session" class="h-10 mx-auto mb-10 opacity-30 grayscale brightness-0">
+            <p class="text-zinc-400 text-[10px] uppercase tracking-[0.4em] mb-6 font-bold">Board Session Caxias Shopping - Rio de Janeiro</p>
+            <div class="flex justify-center space-x-8 text-zinc-800 mb-12">
+                <a href="https://www.instagram.com/boardcaxiashopping/" target="_blank" class="hover:text-brand-blue transition-all transform hover:scale-125 text-3xl"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-brand-blue transition-all transform hover:scale-125 text-3xl"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+            <p class="text-[9px] text-zinc-400 uppercase tracking-widest font-bold">© 2026 Board Session. Design Premium para Atitude Urbana.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase e Lógica de Aplicação -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, collection, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Configuração Firebase
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'board-session-official';
+        
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Estado Global da Aplicação
+        let currentUser = null;
+        let globalRatings = {};
+        let cart = [];
+        let selectedSize = 'M';
+
+        // Base de Dados de Produtos Consolidada
+        const productsData = {
+            1: { 
+                name: "Moletom Elipse", 
+                price: 399.99, 
+                image: "https://i.ibb.co/pjZPmTK1/imagem-2026-04-09-110106696.png", 
+                featured: true 
+            },
+            4: { 
+                name: "Camiseta Classic T 09", 
+                price: 239.99, 
+                image: "https://i.ibb.co/ZRV9YvHw/imagem-2026-04-09-152338155.png", 
+                gallery: [
+                    "https://i.ibb.co/ZRV9YvHw/imagem-2026-04-09-152338155.png",
+                    "https://i.ibb.co/VYPTjt48/image.png"
+                ], 
+                featured: false 
+            },
+            5: {
+                name: "Moletom Careca Elipse",
+                price: 379.99,
+                image: "https://i.ibb.co/hJs5LNF4/image.png",
+                gallery: [
+                    "https://i.ibb.co/hJs5LNF4/image.png",
+                    "https://i.ibb.co/pvh3J0P7/image.png"
+                ],
+                featured: false
+            },
+            6: {
+                name: "REGATA DE BASQUETE BISONIX",
+                price: 399.99,
+                image: "https://i.ibb.co/XfRBmTvD/image.png",
+                gallery: [
+                    "https://i.ibb.co/XfRBmTvD/image.png",
+                    "https://i.ibb.co/4RzJfM7n/image.png",
+                    "https://i.ibb.co/Lhnxrnr0/image.png"
+                ],
+                featured: false
+            },
+            7: {
+                name: "CAMISETA OVERSIZED LOGO ELIPSE",
+                price: 229.99,
+                image: "https://i.ibb.co/v4mzM4FR/image.png",
+                gallery: [
+                    "https://i.ibb.co/v4mzM4FR/image.png",
+                    "https://i.ibb.co/60fLJJv2/image.png"
+                ],
+                featured: false
+            },
+            8: {
+                name: "CAMISETA GOLDEN FORTY",
+                price: 189.99,
+                image: "https://i.ibb.co/r2tjW7tN/imagem-2026-04-09-110929942.png",
+                gallery: [
+                    "https://i.ibb.co/r2tjW7tN/imagem-2026-04-09-110929942.png",
+                    "https://i.ibb.co/5g7gN4H8/imagem-2026-04-09-110917370.png"
+                ],
+                featured: false
+            },
+            9: {
+                name: "CAMISETA CLASSIC 02",
+                price: 229.99,
+                image: "https://i.ibb.co/cSbnwP1P/imagem-2026-04-09-161816242.png",
+                gallery: [
+                    "https://i.ibb.co/cSbnwP1P/imagem-2026-04-09-161816242.png",
+                    "https://i.ibb.co/cSZSf7qX/imagem-2026-04-09-161828622.png"
+                ],
+                featured: false
+            },
+            10: {
+                name: "CAMISETA CLASSIC 02 V.2",
+                price: 229.99,
+                image: "https://i.ibb.co/jvRn3zsF/image.png",
+                gallery: [
+                    "https://i.ibb.co/jvRn3zsF/image.png",
+                    "https://i.ibb.co/35KJmzbB/imagem-2026-04-09-161726808.png"
+                ],
+                featured: false
+            },
+            11: {
+                name: "CAMISETA DREAMER",
+                price: 189.99,
+                image: "https://i.ibb.co/Kj0q89VF/image.png",
+                gallery: [
+                    "https://i.ibb.co/Kj0q89VF/image.png",
+                    "https://i.ibb.co/XrpPx4mv/image.png"
+                ],
+                featured: false
+            }
+        };
+
+        // --- INICIALIZAÇÃO DE SEGURANÇA E AUTH ---
+
+        const initAuth = async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (e) {
+                console.error("Erro na autenticação:", e);
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+                if (user) {
+                    setupRealtime();
+                }
+            });
+        };
+
+        const setupRealtime = () => {
+            if (!currentUser) return;
+            const ratingsCol = collection(db, 'artifacts', appId, 'public', 'data', 'ratings');
+            
+            onSnapshot(ratingsCol, (snapshot) => {
+                snapshot.docs.forEach(doc => {
+                    globalRatings[doc.id] = doc.data();
+                });
+                renderProducts();
+            }, (error) => {
+                console.error("Erro no Firestore:", error);
+            });
+        };
+
+        // --- SISTEMA DE AVALIAÇÃO EM TEMPO REAL ---
+
+        window.rateProduct = async (id, value) => {
+            if (!currentUser) return;
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'ratings', String(id));
+            try {
+                await runTransaction(db, async (transaction) => {
+                    const rDoc = await transaction.get(ref);
+                    const data = rDoc.exists() ? rDoc.data() : { totalPoints: 0, votes: 0 };
+                    const newTotal = data.totalPoints + value;
+                    const newVotes = data.votes + 1;
+                    transaction.set(ref, {
+                        totalPoints: newTotal,
+                        votes: newVotes,
+                        average: (newTotal / newVotes).toFixed(1)
+                    });
+                });
+            } catch (e) { console.error("Erro ao processar voto:", e); }
+        };
+
+        // --- RENDERIZAÇÃO DA VITRINE ---
+
+        window.renderProducts = () => {
+            const grid = document.getElementById('products-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            Object.entries(productsData).forEach(([id, p]) => {
+                const r = globalRatings[id] || { average: 0, votes: 0 };
+                const avg = parseFloat(r.average) || 0;
+                
+                const card = document.createElement('div');
+                card.className = `product-card group relative bg-white border border-zinc-100 rounded-sm overflow-hidden flex flex-col ${p.featured ? 'md:col-span-2 md:flex-row' : ''}`;
+                
+                card.innerHTML = `
+                    <div class="relative ${p.featured ? 'md:w-1/2' : 'w-full'} aspect-[4/5] overflow-hidden cursor-pointer" onclick="openProductDetail(${id})">
+                        <img src="${p.image}" onerror="this.src='https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80'" class="w-full h-full object-cover object-top group-hover:scale-110 transition duration-1000">
+                        ${p.featured ? '<div class="absolute top-6 left-6 bg-brand-blue text-white text-[9px] font-bold px-3 py-1.5 uppercase tracking-widest shadow-lg">Destaque</div>' : ''}
+                    </div>
+                    <div class="p-8 md:p-10 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 mb-3 text-[10px] star-rating">
+                                ${[1,2,3,4,5].map(i => `<i class="fa-solid fa-star ${i <= Math.round(avg) ? 'active' : 'text-zinc-200'}" onclick="event.stopPropagation(); rateProduct(${id}, ${i})"></i>`).join('')}
+                                <span class="ml-2 text-zinc-400 font-bold uppercase tracking-widest">(${r.votes > 0 ? r.votes + ' votos' : 'Avalie agora!'})</span>
+                            </div>
+                            <h3 class="${p.featured ? 'text-4xl' : 'text-sm'} font-heading font-bold mb-3 uppercase italic text-black">${p.name}</h3>
+                            <p class="${p.featured ? 'text-4xl' : 'text-2xl'} font-bold text-black mb-8 tracking-tighter">R$ ${p.price.toFixed(2).replace('.', ',')}</p>
+                            <div class="space-y-4 mb-10">
+                                <p class="text-[10px] font-bold uppercase text-zinc-400 tracking-[0.2em]">Tamanho:</p>
+                                <div class="flex flex-wrap gap-2 text-black">
+                                    ${['P', 'M', 'G', 'GG', '3G'].map(s => `
+                                        <button class="size-btn ${p.featured ? 'w-12 h-12' : 'w-8 h-8'} border border-zinc-200 font-bold text-xs hover:border-brand-blue transition ${s === 'M' ? 'active' : ''}" onclick="event.stopPropagation(); selectSizeUI(this, '${s}')">${s}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        <button class="bg-black text-white font-heading font-bold ${p.featured ? 'py-6' : 'py-3.5'} uppercase tracking-[0.2em] hover:bg-brand-blue transition-all shadow-xl" onclick="event.stopPropagation(); addToCart(${id})">
+                            ${p.featured ? 'Adicionar ao Carrinho' : 'Comprar Agora'}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        };
+
+        // --- INTERFACE DE DETALHES (MODAL) ---
+
+        window.openProductDetail = (id) => {
+            const p = productsData[id];
+            const modal = document.getElementById('modal-overlay');
+            const imgArea = document.getElementById('modal-img-container');
+            const infoArea = document.getElementById('modal-info');
+            const r = globalRatings[id] || { average: 0, votes: 0 };
+
+            if (p.gallery && p.gallery.length > 1) {
+                imgArea.innerHTML = `
+                    <div class="flex flex-col gap-4 p-4 overflow-y-auto h-full w-full bg-zinc-50">
+                        ${p.gallery.map(img => `<img src="${img}" class="w-full object-cover shadow-md mb-2 rounded-sm" alt="Visualização de Detalhe">`).join('')}
+                    </div>
+                `;
+            } else {
+                imgArea.innerHTML = `<img src="${p.image}" class="w-full h-full object-cover animate-fade-in" alt="Produto">`;
+            }
+            
+            infoArea.innerHTML = `
+                <div class="animate-slide-up text-black">
+                    <span class="text-brand-blue text-[10px] font-bold uppercase tracking-[0.3em] mb-4 block">Coleção Oficial</span>
+                    <h3 class="text-5xl md:text-6xl font-heading font-bold mb-6 uppercase italic">${p.name}</h3>
+                    <div class="flex items-center gap-2 mb-8 text-yellow-500 star-rating">
+                        ${[1,2,3,4,5].map(i => `<i class="fa-solid fa-star ${i <= Math.round(parseFloat(r.average)) ? 'active' : 'text-zinc-200'}" onclick="rateProduct(${id}, ${i})"></i>`).join('')}
+                        <span class="ml-2 text-zinc-400 font-bold uppercase tracking-widest text-[10px]">(${r.votes} avaliações)</span>
+                    </div>
+                    <div class="text-5xl font-bold text-brand-blue mb-12 tracking-tighter">R$ ${p.price.toFixed(2).replace('.', ',')}</div>
+                    <div class="space-y-6 mb-12">
+                        <p class="text-xs font-bold uppercase text-zinc-400 tracking-widest">Tamanhos Disponíveis:</p>
+                        <div class="flex flex-wrap gap-3">
+                            ${['P', 'M', 'G', 'GG', '3G'].map(s => `
+                                <button class="size-btn w-14 h-14 border-2 border-zinc-100 font-bold text-sm transition-all ${s === selectedSize ? 'active bg-brand-blue text-white' : 'text-black'}" onclick="selectSizeUI(this, '${s}')">${s}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <button class="w-full bg-black text-white font-heading font-bold py-7 uppercase tracking-[0.3em] hover:bg-brand-blue transition-all shadow-xl text-xl" onclick="addToCart(${id}); closeModal()">
+                        Adicionar à Sacola
+                    </button>
+                    <p class="text-[10px] text-zinc-400 uppercase font-bold text-center mt-6 tracking-widest italic">Board Session - Atitude Urbana Premium</p>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.add('opacity-100'), 10);
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeModal = () => {
+            const m = document.getElementById('modal-overlay');
+            m.classList.remove('opacity-100');
+            setTimeout(() => { m.classList.add('hidden'); document.body.style.overflow = ''; }, 300);
+        };
+
+        window.selectSizeUI = (btn, s) => {
+            selectedSize = s;
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.size-btn').forEach(b => {
+                b.classList.remove('active', 'bg-brand-blue', 'text-white');
+                b.classList.add('text-black');
+            });
+            btn.classList.add('active', 'bg-brand-blue', 'text-white');
+            btn.classList.remove('text-black');
+        };
+
+        // --- GESTÃO DO CARRINHO ---
+
+        window.addToCart = (id) => {
+            const p = productsData[id];
+            cart.push({ ...p, size: selectedSize });
+            updateCartUI();
+            openCart();
+        };
+
+        window.updateCartUI = () => {
+            const list = document.getElementById('cart-items-list');
+            const summary = document.getElementById('cart-summary');
+            const totalVal = document.getElementById('cart-total');
+            document.getElementById('cart-count').innerText = cart.length;
+
+            if (cart.length === 0) {
+                list.innerHTML = `<div class="text-zinc-300 text-center uppercase tracking-[0.2em] text-xs py-20 italic">O teu carrinho está vazio</div>`;
+                summary.classList.add('hidden');
+            } else {
+                summary.classList.remove('hidden');
+                list.innerHTML = cart.map((item, index) => `
+                    <div class="flex gap-6 border-b border-zinc-50 pb-8 animate-slide-up">
+                        <div class="w-24 h-32 bg-zinc-100 rounded-sm overflow-hidden flex-shrink-0 shadow-sm">
+                            <img src="${item.image}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1 flex flex-col justify-between py-1">
+                            <div>
+                                <h4 class="font-bold text-sm uppercase tracking-tighter">${item.name}</h4>
+                                <p class="text-zinc-400 text-[10px] uppercase font-bold tracking-[0.2em] mt-2">Tamanho: ${item.size}</p>
+                            </div>
+                            <div class="flex justify-between items-end">
+                                <span class="font-bold text-lg text-brand-blue">R$ ${item.price.toFixed(2).replace('.', ',')}</span>
+                                <button onclick="removeFromCart(${index})" class="text-[9px] text-red-400 font-black uppercase tracking-widest hover:text-red-600 transition">Remover</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                const total = cart.reduce((acc, i) => acc + i.price, 0);
+                totalVal.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+            }
+        };
+
+        window.removeFromCart = (idx) => {
+            cart.splice(idx, 1);
+            updateCartUI();
+        };
+
+        window.openCart = () => {
+            document.getElementById('cart-sidebar').classList.add('cart-open');
+            document.getElementById('cart-overlay').classList.remove('hidden');
+            setTimeout(() => document.getElementById('cart-overlay').classList.add('opacity-100'), 10);
+        };
+
+        window.closeCart = () => {
+            document.getElementById('cart-sidebar').classList.remove('cart-open');
+            document.getElementById('cart-overlay').classList.remove('opacity-100');
+            setTimeout(() => document.getElementById('cart-overlay').classList.add('hidden'), 400);
+        };
+
+        // --- CHECKOUT CENTRALIZADO (GERENTE) ---
+
+        window.checkout = () => {
+            if (cart.length === 0) return;
+            // Número oficial do Gerente para todos os pedidos
+            const managerNumber = "5521966469813"; 
+            const total = cart.reduce((acc, i) => acc + i.price, 0);
+            const itemsMsg = cart.map(i => `• ${i.name} (Tamanho: ${i.size}) - R$ ${i.price.toFixed(2).replace('.', ',')}`).join('\n');
+            const finalMsg = encodeURIComponent(`Olá! Quero finalizar o meu pedido na Board Session:\n\n${itemsMsg}\n\nTotal estimado: R$ ${total.toFixed(2).replace('.', ',')}\n\nAguardando confirmação de stock.`);
+            window.open(`https://wa.me/${managerNumber}?text=${finalMsg}`, '_blank');
+        };
+
+        initAuth();
+    </script>
+</body>
+</html>
